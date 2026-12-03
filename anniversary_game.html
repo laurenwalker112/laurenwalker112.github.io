@@ -367,15 +367,42 @@
   const rightPhoto = document.getElementById("rightPhoto");
 
   document.querySelectorAll(".memory").forEach((memory, index) => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        leftPhoto.src = leftPhotos[index % leftPhotos.length];
-        rightPhoto.src = rightPhotos[index % rightPhotos.length];
-      }
-    }, { rootMargin: "-40% 0px -40% 0px" });
+const memories = [...document.querySelectorAll(".memory")];
+let activeMemoryIndex = -1;
+let scrollUpdatePending = false;
 
-    observer.observe(memory);
+function updateSidePhotos() {
+  const screenMiddle = window.innerHeight / 2;
+  let closestIndex = 0;
+  let closestDistance = Infinity;
+
+  memories.forEach((memory, index) => {
+    const rect = memory.getBoundingClientRect();
+    const distance = Math.abs((rect.top + rect.bottom) / 2 - screenMiddle);
+
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
   });
+
+  if (closestIndex !== activeMemoryIndex) {
+    activeMemoryIndex = closestIndex;
+    leftPhoto.src = leftPhotos[closestIndex % leftPhotos.length];
+    rightPhoto.src = rightPhotos[closestIndex % rightPhotos.length];
+  }
+
+  scrollUpdatePending = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollUpdatePending) {
+    scrollUpdatePending = true;
+    requestAnimationFrame(updateSidePhotos);
+  }
+});
+
+updateSidePhotos();
 </script>
 </body>
 </div>
