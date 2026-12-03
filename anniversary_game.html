@@ -165,7 +165,6 @@
       <p>all the times we went to tilt arcade bar</p>
       <p>and when i absolutely destroyed you at streetfighter? (more times than one might i add...)</p>
       <p>i hope you remember that because i certainly do.</p>
-      </div>
     </section>
 
     <section class="memory">
@@ -327,51 +326,56 @@
   </main>
   <footer>made with love, for our two years ♡</footer>
 
-  <script>
-    const progressBar = document.getElementById('progressBar');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
+<script>
+  const progressBar = document.getElementById('progressBar');
 
-    function showPlaylist(yes) {
-      const message = document.getElementById('playlistAnswer');
-      const link = document.getElementById('playlistLink');
-      if (yes) {
-        message.textContent = 'yay! here you go :)';
-        // replace the # below with your playlist URL before sharing the page
-        link.href = 'https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm?si=lxLHwyQ-QjafQtFMCrgMGQ&utm_source=copy-link&pi=U6RA2gtjQCi_p';
-        link.style.display = 'inline-block';
-      } else {
-        message.textContent = 'okay baby, maybe another time <3';
-        link.style.display = 'none';
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width =
+      (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+  });
+
+  function showPlaylist(yes) {
+    const message = document.getElementById('playlistAnswer');
+    const link = document.getElementById('playlistLink');
+
+    if (yes) {
+      message.textContent = 'yay! here you go :)';
+      link.href = 'https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm';
+      link.style.display = 'inline-block';
+    } else {
+      message.textContent = 'okay baby, maybe another time <3';
+      link.style.display = 'none';
+    }
+  }
+
+  function reply(id, message) {
+    document.getElementById(id).textContent = message;
+  }
+
+  const leftPhotos = [
+    "DSC04216.JPG", "DSCF2796.JPG", "IMG_1072.JPG", "IMG_3463.JPG",
+    "IMG_5833.jpeg", "IMG_6909.jpeg", "IMG_9396.jpeg", "IMG_9831.jpeg"
+  ];
+
+  const rightPhotos = [
+    "IMG_2655.jpeg", "IMG_2527.jpeg", "IMG_1081.JPG", "IMG_3852.JPG",
+    "IMG_5912.jpeg", "IMG_6383.jpeg", "IMG_9439.jpeg", "IMG_9936.jpeg"
+  ];
+
+  const leftPhoto = document.getElementById("leftPhoto");
+  const rightPhoto = document.getElementById("rightPhoto");
+
+  document.querySelectorAll(".memory").forEach((memory, index) => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        leftPhoto.src = leftPhotos[index % leftPhotos.length];
+        rightPhoto.src = rightPhotos[index % rightPhotos.length];
       }
-    }
-    function reply(id, message) {
-      document.getElementById(id).textContent = message;
-    }
-    const leftPhotos = [
-  "DSC04216.JPG", "DSCF2796.JPG", "IMG_1072.JPG", "IMG_3463.JPG",
-  "IMG_5833.jpeg", "IMG_6909.jpeg", "IMG_9396.jpeg", "IMG_9831.jpeg"
-];
+    }, { rootMargin: "-40% 0px -40% 0px" });
 
-const rightPhotos = [
-  "IMG_2655.jpeg", "IMG_2527.jpeg", "IMG_1081.JPG", "IMG_3852.JPG",
-  "IMG_5912.jpeg", "IMG_6383.jpeg", "IMG_9439.jpeg", "IMG_9936.jpeg"
-];
-
-const leftPhoto = document.getElementById("leftPhoto");
-const rightPhoto = document.getElementById("rightPhoto");
-
-document.querySelectorAll(".memory").forEach((memory, index) => {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      leftPhoto.src = leftPhotos[index % leftPhotos.length];
-      rightPhoto.src = rightPhotos[index % rightPhotos.length];
-    }
-  }, { rootMargin: "-40% 0px -40% 0px" });
-
-  observer.observe(memory);
-});
+    observer.observe(memory);
+  });
 </script>
 </body>
 </div>
