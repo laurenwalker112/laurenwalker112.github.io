@@ -97,10 +97,50 @@
       .memory { border-radius: 14px; }
       .question { padding: 16px; }
     }
+        .side-gallery {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 150px;
+      height: 190px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .side-gallery-left {
+      left: max(12px, calc((100vw - 1200px) / 2));
+    }
+
+    .side-gallery-right {
+      right: max(12px, calc((100vw - 1200px) / 2));
+    }
+
+    .side-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 5px solid white;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px #493b3b33;
+    }
+
+    @media (max-width: 1100px) {
+      .side-gallery {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="progress"><span id="progressBar"></span></div>
+
+  <div class="side-gallery side-gallery-left">
+    <img id="leftPhoto" src="DSC04216.JPG" alt="Memory photo">
+  </div>
+  <div class="side-gallery side-gallery-right">
+    <img id="rightPhoto" src="IMG_2655.jpeg" alt="Memory photo">
+  </div>
+
   <header>
     <div class="hero">
       <div class="eyebrow">a little something for us</div>
@@ -151,7 +191,7 @@
 
     <section class="memory">
       <div class="memory-number">memory #3</div><h3>split fiction and it takes two</h3>
-      <p>remember playing split fiction together?</p>
+      <p>remember playing split fiction and it takes two together?</p>
       <p>i love getting to play games with you, its so nice having a hobby that we both enjoy</p>
     </section>
 
@@ -160,6 +200,7 @@
       <p>we certainly had an interesting journey with your broken foot.</p>
       <p>but that never stopped us from doing things</p>
       <p>and it made those moments like going to port stanley even more special</p>
+      <img src="IMG_4987.jpeg" alt="look how pretty the view was">
     </section>
 
     <section class="memory">
@@ -191,6 +232,8 @@
       <div class="memory-number">memory #8</div><h3>the smashing pumpkins</h3>
       <p>we got to see the smashing pumpkins together!!</p>
       <p>another thing i get to say i experienced with my favourite person!</p>
+      <img src="IMG_3040.JPG" alt="look how pretty the view was">
+      <img src="IMG_3066.jpeg" alt="look how pretty the view was">
     </section>
 
     <section class="memory">
@@ -205,6 +248,7 @@
       <p>we have a child.</p>
       <p>and somehow our child is dating the rizzler.</p>
       <p>i really dont know where we went wrong, i thought we raised her well...</p>
+      <img src="IMG_9284.jpeg" alt="look how pretty the view was">
     </section>
 
     <section class="memory">
@@ -288,10 +332,7 @@
     window.addEventListener('scroll', () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
-    });
-    document.getElementById('score').addEventListener('input', () => {
-      document.getElementById('scoreAnswer').textContent = 'i will be accepting this answer as the official record.';
-    });
+
     function showPlaylist(yes) {
       const message = document.getElementById('playlistAnswer');
       const link = document.getElementById('playlistLink');
@@ -308,6 +349,30 @@
     function reply(id, message) {
       document.getElementById(id).textContent = message;
     }
-  </script>
+    const leftPhotos = [
+  "DSC04216.JPG", "DSCF2796.JPG", "IMG_1072.JPG", "IMG_3463.JPG",
+  "IMG_5833.jpeg", "IMG_6909.jpeg", "IMG_9396.jpeg", "IMG_9831.jpeg"
+];
+
+const rightPhotos = [
+  "IMG_2655.jpeg", "IMG_2527.jpeg", "IMG_1081.JPG", "IMG_3852.JPG",
+  "IMG_5912.jpeg", "IMG_6383.jpeg", "IMG_9439.jpeg", "IMG_9936.jpeg"
+];
+
+const leftPhoto = document.getElementById("leftPhoto");
+const rightPhoto = document.getElementById("rightPhoto");
+
+document.querySelectorAll(".memory").forEach((memory, index) => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      leftPhoto.src = leftPhotos[index % leftPhotos.length];
+      rightPhoto.src = rightPhotos[index % rightPhotos.length];
+    }
+  }, { rootMargin: "-40% 0px -40% 0px" });
+
+  observer.observe(memory);
+});
+</script>
 </body>
+</div>
 </html>
