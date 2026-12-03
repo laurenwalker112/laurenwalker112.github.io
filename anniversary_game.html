@@ -212,8 +212,8 @@
         <div class="answer" id="playlistAnswer">
         </div>
         <a class="button playlist-link" id="playlistLink" 
-        href="https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm?si=lxLHwyQ-QjafQtFMCrgMGQ&utm_source=copy-link&pi=U6RA2gtjQCi_p&nd=1&dlsi=fa656e12137a4506" target="_blank" rel="noopener">here you go :)<
-        target="_blank">open playlist</a>
+        href="https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm?si=lxLHwyQ-QjafQtFMCrgMGQ&utm_source=copy-link&pi=U6RA2gtjQCi_p&nd=1&dlsi=fa656e12137a4506" >here u go :)<
+        target="_blank" rel="noopener">open playlist</a>
       </div>
     </section>
 
@@ -394,45 +394,44 @@
 
   const leftPhoto = document.getElementById("leftPhoto");
   const rightPhoto = document.getElementById("rightPhoto");
+  const memories = [...document.querySelectorAll(".memory")];
 
-  document.querySelectorAll(".memory").forEach((memory, index) => {
-const memories = [...document.querySelectorAll(".memory")];
-let activeMemoryIndex = -1;
-let scrollUpdatePending = false;
+  let activeMemoryIndex = -1;
+  let scrollUpdatePending = false;
 
-function updateSidePhotos() {
-  const screenMiddle = window.innerHeight / 2;
-  let closestIndex = 0;
-  let closestDistance = Infinity;
+  function updateSidePhotos() {
+    const screenMiddle = window.innerHeight / 2;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
 
-  memories.forEach((memory, index) => {
-    const rect = memory.getBoundingClientRect();
-    const distance = Math.abs((rect.top + rect.bottom) / 2 - screenMiddle);
+    memories.forEach((memory, index) => {
+      const rect = memory.getBoundingClientRect();
+      const distance =
+        Math.abs((rect.top + rect.bottom) / 2 - screenMiddle);
 
-    if (distance < closestDistance) {
-      closestDistance = distance;
-      closestIndex = index;
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    if (closestIndex !== activeMemoryIndex) {
+      activeMemoryIndex = closestIndex;
+      leftPhoto.src = leftPhotos[closestIndex % leftPhotos.length];
+      rightPhoto.src = rightPhotos[closestIndex % rightPhotos.length];
+    }
+
+    scrollUpdatePending = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollUpdatePending) {
+      scrollUpdatePending = true;
+      requestAnimationFrame(updateSidePhotos);
     }
   });
 
-  if (closestIndex !== activeMemoryIndex) {
-    activeMemoryIndex = closestIndex;
-    leftPhoto.src = leftPhotos[closestIndex % leftPhotos.length];
-    rightPhoto.src = rightPhotos[closestIndex % rightPhotos.length];
-  }
-
-  scrollUpdatePending = false;
-}
-
-window.addEventListener("scroll", () => {
-  if (!scrollUpdatePending) {
-    scrollUpdatePending = true;
-    requestAnimationFrame(updateSidePhotos);
-  }
-});
-
-updateSidePhotos();
+  updateSidePhotos();
 </script>
 </body>
-</div>
 </html>
