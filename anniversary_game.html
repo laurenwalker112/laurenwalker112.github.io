@@ -209,8 +209,11 @@
         <span class="prompt">would you like a playlist of all my favourite songs that remind me of you/us?</span>
         <button onclick="showPlaylist(true)">yes please</button>
         <button class="outline" onclick="showPlaylist(false)">no thank you</button>
-        <div class="answer" id="playlistAnswer"></div>
-        <a class="button playlist-link" id="playlistLink" href="https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm?si=lxLHwyQ-QjafQtFMCrgMGQ&utm_source=copy-link&pi=U6RA2gtjQCi_p&nd=1&dlsi=fa656e12137a4506" target="_blank" rel="noopener">here you go :)</a>
+        <div class="answer" id="playlistAnswer">
+        </div>
+        <a class="button playlist-link" id="playlistLink" 
+        href="https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm?si=lxLHwyQ-QjafQtFMCrgMGQ&utm_source=copy-link&pi=U6RA2gtjQCi_p&nd=1&dlsi=fa656e12137a4506" target="_blank" rel="noopener">here you go :)<
+        target="_blank">open playlist</a>
       </div>
     </section>
 
@@ -364,7 +367,7 @@
   function showPlaylist(yes) {
     const message = document.getElementById('playlistAnswer');
     const link = document.getElementById('playlistLink');
-  });
+
     if (yes) {
       message.textContent = 'yay! here you go :)';
       link.href = 'https://open.spotify.com/playlist/1c3CihDLnMuUzL5db76aQm';
